@@ -1,36 +1,31 @@
+
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "al-amal-public-services",
+  "name": "alaml-office",
   "main": "worker/index.ts",
   "compatibility_date": "2025-12-01",
   "observability": {
     "enabled": true
   },
-  // Serve the built React + Vite frontend via Cloudflare Workers Static Assets
-  // while routing all /api/* requests directly to the Worker fetch handler first.
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
   },
-  // Non-secret runtime configuration (override secrets via `wrangler secret put`)
   "vars": {
     "ENVIRONMENT": "production",
     "COOKIE_SAMESITE": "Lax",
     "PUBLIC_CACHE_MAX_AGE": "60"
   },
-  // Cloudflare D1 relational database binding (free-tier compatible)
-  // IMPORTANT: Replace database_id with your existing Cloudflare D1 database UUID.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "al-amal-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "dc38b301-1564-4f16-939e-69643e90e76d",
       "migrations_dir": "migrations"
     }
   ],
-  // Cloudflare R2 object storage binding for uploaded service & offer images
   "r2_buckets": [
     {
       "binding": "IMAGES",
