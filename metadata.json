@@ -1,0 +1,6 @@
+{
+  "name": "مكتب الأمل للخدمات العامة — Al-Amal Public Services",
+  "description": "منصة مكتب الأمل للخدمات العامة بالرياض لإنجاز معاملات الجوازات والتأمين الطبي وتأمين المركبات ومكتب العمل والبلديات والدوائر الحكومية، مصممة للتشغيل على Cloudflare Workers و D1 و R2.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

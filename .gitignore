@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+build/
+dist/
+server.js
+
+# Cloudflare Wrangler local state & secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Test & verification artifacts
+coverage/
+.playwright-cli/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.local

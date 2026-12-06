@@ -1,0 +1,15 @@
+# Cloudflare Workers local development secrets (.dev.vars)
+# Copy this file to ".dev.vars" for local `wrangler dev` and NEVER commit ".dev.vars".
+# In production, set these with `npx wrangler secret put <NAME>`.
+
+# Required: High-entropy random string (min 32 characters) for signing/HMAC helpers.
+# Generate with: openssl rand -hex 32
+SESSION_SECRET="REPLACE_WITH_32_PLUS_CHAR_RANDOM_SECRET"
+
+# Optional: One-time token required during initial admin setup in production.
+# Leave unset only if you plan to complete setup immediately after first deploy,
+# or set a strong secret to protect POST /api/auth/setup until the first admin is created.
+ADMIN_SETUP_TOKEN="REPLACE_WITH_OPTIONAL_ONE_TIME_SETUP_TOKEN"
+
+# Optional: Canonical public origin (e.g., https://al-amal.yourdomain.com) for strict Origin validation.
+APP_ORIGIN="https://al-amal-public-services.YOUR_SUBDOMAIN.workers.dev"
